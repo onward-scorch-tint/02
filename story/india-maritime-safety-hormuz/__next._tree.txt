@@ -1,7 +1,8 @@
-:HL["/02/_next/static/chunks/24924g_ll2xcm.css","style"]
-:HC["/",""]
+:HL["/02/_next/static/chunks/20dvbtslpwa9f.css","style"]
+:HL["/02/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/02/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["https://d3lzcn6mbbadaf.cloudfront.net/media/details/ANI-20261204110536.jpg","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"india-maritime-safety-hormuz","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"story","h":64,"c":"$Q2"}]]
-0:{"b":"CeeAEIwfVY1lSZht2uS2P","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"FX-QImzHSswDZxS_RQoSH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
