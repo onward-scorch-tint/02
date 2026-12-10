@@ -1,12 +1,12 @@
 # Forma — Independent design practice
 
-Forma is a responsive design-studio website.
+A responsive design-studio website with an editorial visual system.
 
 ## Stack
 
 - React + Vite
 - Tailwind CSS
-- A shadcn-style Button built with Radix Slot and class-variance-authority
+- shadcn-style Button (Radix Slot + class-variance-authority)
 - Framer Motion
 - Lucide React
 - IBM Plex Sans and IBM Plex Mono
@@ -18,16 +18,16 @@ npm install
 npm run dev
 ```
 
-Build the static website into `docs/`:
+Create the production site:
 
 ```bash
 npm run build
 ```
 
+The build writes the compiled site into `docs/` and also generates the root `index.html` used by GitHub Pages.
+
 ## GitHub Pages
 
-The editable React source lives in `src/`. GitHub Pages serves the compiled static output from `docs/`.
+Pages uses **Deploy from a branch → main → /(root)**. GitHub's built-in Pages workflow serves the already-built static files; it does not run the React/Vite build.
 
-In **Settings → Pages**, select **Deploy from a branch**, choose branch **main**, and choose folder **/docs**. GitHub's built-in Pages workflow then publishes the static files; it does not compile React or run Vite.
-
-After changing the React source, run `npm run build` and commit the updated `docs/` output as well as your source changes.
+After changing source files, run `npm run build` and commit the generated root `index.html` and `docs/` assets together with your source changes.

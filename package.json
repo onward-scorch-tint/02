@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/publish-root.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,7 +21,6 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "vite": "^7.0.0"
   }
