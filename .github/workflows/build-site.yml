@@ -11,6 +11,7 @@ on:
       - "package.json"
       - "next.config.mjs"
       - "scripts/**"
+      - "README.md"
       - ".github/workflows/build-site.yml"
   workflow_dispatch:
 
