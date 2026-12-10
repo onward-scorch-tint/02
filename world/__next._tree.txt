@@ -1,7 +1,9 @@
-:HL["/02/_next/static/chunks/3dtikv2e1s941.css","style"]
+:HL["/02/_next/static/chunks/3j2mfe-5l4_mf.css","style"]
+:HL["/02/_next/static/media/0d3323de857e1fce-s.p.38hmww4cj4vme.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/02/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/02/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/02/_next/static/media/86fd170c8543a779-s.p.2yee423r7ahpo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["https://www.un.org/sustainabledevelopment/wp-content/uploads/2026/12/Dec-2026-Goal-6.png","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"world","s":["saved","story"]},"h":64,"c":"$Q2"}]]
-0:{"b":"G1WYd8Zqatt5YXF_MO4ol","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"FUH26VA6T6XTGGuZbKOgX","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
