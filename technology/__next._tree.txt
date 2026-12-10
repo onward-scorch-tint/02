@@ -3,4 +3,4 @@
 :HL["https://asiasociety.org/sites/default/files/styles/1200w/public/2026-12/GettyImages-2270088838.jpg","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"technology","s":["story"]},"h":64,"c":"$Q2"}]]
-0:{"b":"B23glpHukCSEMuxUnuojY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"_SgvMd-ObgKsodzdHWqnF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
