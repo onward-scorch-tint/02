@@ -1,4 +1,4 @@
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { DM_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
@@ -15,6 +15,13 @@ const sourceSans = Source_Sans_3({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -50,7 +57,7 @@ export default function RootLayout({ children }) {
   );
 
   return (
-    <html lang="en" className={`${sourceSans.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sourceSans.variable} ${sourceSerif.variable} ${dmMono.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#f4f2ec" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
