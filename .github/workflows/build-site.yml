@@ -8,12 +8,30 @@ on:
       - "components/**"
       - "lib/**"
       - "public/**"
+      - "scripts/**"
       - "package.json"
       - "next.config.mjs"
-      - "scripts/**"
       - "README.md"
+      - ".editorconfig"
+      - ".github/workflows/build-site.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "public/**"
+      - "scripts/**"
+      - "package.json"
+      - "next.config.mjs"
+      - "README.md"
+      - ".editorconfig"
       - ".github/workflows/build-site.yml"
   workflow_dispatch:
+
+concurrency:
+  group: dayline-static-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -24,15 +42,20 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund --package-lock=false
-      - name: Export static pages
+
+      - name: Validate content and build static site
         run: npm run build
+
       - name: Commit publication output
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
