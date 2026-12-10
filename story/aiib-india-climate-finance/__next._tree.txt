@@ -1,6 +1,6 @@
-:HL["/02/_next/static/chunks/3fy8pbwebngca.css","style"]
+:HL["/02/_next/static/chunks/3w0rmw8tm5izj.css","style"]
 :HL["https://d3lzcn6mbbadaf.cloudfront.net/media/details/ANI-20261207103911.jpg","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"aiib-india-climate-finance","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"story","h":64,"c":"$Q2"}]]
-0:{"b":"lwN5wOnJE8sRjgJ4eAICH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"TIO2b-AKqOVDSh4udzBOT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
