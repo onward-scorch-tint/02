@@ -33,6 +33,7 @@ export default function SiteHeader({ stories }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const [searchTop, setSearchTop] = useState(104);
 
   useEffect(() => {
     let next = false;
@@ -56,6 +57,29 @@ export default function SiteHeader({ stories }) {
   }, [pathname]);
 
   useEffect(() => {
+    if (!searchOpen) {
+      return;
+    }
+
+    function syncSearchPosition() {
+      const header = document.querySelector(".site-header");
+
+      if (header) {
+        setSearchTop(Math.max(0, header.getBoundingClientRect().bottom));
+      }
+    }
+
+    syncSearchPosition();
+    window.addEventListener("scroll", syncSearchPosition, { passive: true });
+    window.addEventListener("resize", syncSearchPosition);
+
+    return () => {
+      window.removeEventListener("scroll", syncSearchPosition);
+      window.removeEventListener("resize", syncSearchPosition);
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
     function handleKeyDown(event) {
       if (
         (event.metaKey || event.ctrlKey) &&
@@ -75,6 +99,19 @@ export default function SiteHeader({ stories }) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  function toggleSearch() {
+    if (!searchOpen) {
+      const header = document.querySelector(".site-header");
+
+      if (header) {
+        setSearchTop(Math.max(0, header.getBoundingClientRect().bottom));
+      }
+    }
+
+    setSearchOpen((open) => !open);
+    setMenuOpen(false);
+  }
 
   function closePanels() {
     setMenuOpen(false);
@@ -134,10 +171,7 @@ export default function SiteHeader({ stories }) {
             type="button"
             aria-expanded={searchOpen}
             aria-controls="site-search-panel"
-            onClick={() => {
-              setSearchOpen((open) => !open);
-              setMenuOpen(false);
-            }}
+            onClick={toggleSearch}
           >
             <SearchIcon />
             <span>Search</span>
@@ -177,7 +211,7 @@ export default function SiteHeader({ stories }) {
       </div>
 
       {searchOpen && (
-        <SearchPanel stories={stories} onClose={closePanels} />
+        <SearchPanel stories={stories} onClose={closePanels} topOffset={searchTop} />
       )}
 
       {menuOpen && (
