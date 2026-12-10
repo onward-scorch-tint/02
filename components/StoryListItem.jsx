@@ -1,4 +1,4 @@
-import { localPath } from "../lib/site";
+import Link from "next/link";
 
 export default function StoryListItem({ story, index }) {
   return (
@@ -6,10 +6,10 @@ export default function StoryListItem({ story, index }) {
       <span className="list-index">0{index + 1}</span>
       <div>
         <div className="story-meta"><span>{story.category}</span><time dateTime={story.isoDate}>{story.date}</time></div>
-        <h3><a href={localPath(`/story/${story.slug}/`)}>{story.title}</a></h3>
+        <h3><Link href={`/story/${story.slug}/`}>{story.title}</Link></h3>
         <p>{story.deck}</p>
       </div>
-      <a className="list-arrow" href={localPath(`/story/${story.slug}/`)} aria-label={`Read ${story.title}`}>↗</a>
+      <Link className="list-arrow" href={`/story/${story.slug}/`} aria-label={`Read ${story.title}`}>↗</Link>
     </article>
   );
 }

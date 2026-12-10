@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { STORIES, getRelatedStories, getStory } from "../../../lib/stories";
-import { localPath } from "../../../lib/site";
+
 import StoryCard from "../../../components/StoryCard";
 
 export function generateStaticParams() {
@@ -29,14 +30,14 @@ export default async function ArticlePage({ params }) {
   const related = getRelatedStories(story, 3);
 
   return (
-    <main className="container article-page">
+    <main id="main-content" className="container article-page">
       <div className="article-breadcrumb">
-        <a href={localPath("/")}>HOME</a><span>/</span><a href={localPath(`/${story.categories[0]}/`)}>{story.category.toUpperCase()}</a><span>/</span><span>THE STORY</span>
+        <Link href="/">HOME</Link><span>/</span><Link href={`/${story.categories[0]}/`}>{story.category.toUpperCase()}</Link><span>/</span><span>THE STORY</span>
       </div>
 
       <article>
         <header className="article-header">
-          <div className="story-meta"><a href={localPath(`/${story.categories[0]}/`)}>{story.category}</a><time dateTime={story.isoDate}>{story.date}</time><span>{story.readingTime}</span></div>
+          <div className="story-meta"><Link href={`/${story.categories[0]}/`}>{story.category}</Link><time dateTime={story.isoDate}>{story.date}</time><span>{story.readingTime}</span></div>
           <h1>{story.title}</h1>
           <p className="article-deck">{story.deck}</p>
           <div className="article-byline"><span>BY <strong>{story.byline}</strong></span><span>DAYLINE / EDITORIAL</span></div>
@@ -81,7 +82,7 @@ export default async function ArticlePage({ params }) {
       </article>
 
       <section className="related-section">
-        <div className="section-heading"><div><span className="eyebrow">KEEP READING</span><h2>More perspective<span>.</span></h2></div><a href={localPath("/")}>Back to the front page ↗</a></div>
+        <div className="section-heading"><div><span className="eyebrow">KEEP READING</span><h2>More perspective<span>.</span></h2></div><Link href="/">Back to the front page ↗</Link></div>
         <div className="related-grid">{related.map((item) => <StoryCard story={item} variant="compact" key={item.slug} />)}</div>
       </section>
     </main>
