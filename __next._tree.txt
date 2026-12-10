@@ -1,6 +1,6 @@
-:HL["/02/_next/static/chunks/20dvbtslpwa9f.css","style"]
+:HL["/02/_next/static/chunks/3dtikv2e1s941.css","style"]
 :HL["/02/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/02/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["https://static.dw.com/image/69614336_605.jpg","image",{"fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"FX-QImzHSswDZxS_RQoSH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"W9rvJfVjeVHqZ8X1xAydN","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
