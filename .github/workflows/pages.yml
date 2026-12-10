@@ -1,4 +1,4 @@
-name: Build Forma for GitHub Pages
+name: Build Forma static publication
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -22,9 +22,14 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build production site
         run: npm run build
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: forma-docs
-          path: docs/
-          if-no-files-found: error
+      - name: Commit the static publication to docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No publication changes."
+            exit 0
+          fi
+          git commit -m "Publish Forma static site"
+          git push origin HEAD:main

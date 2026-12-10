@@ -1,6 +1,15 @@
-# Forma — Digital, with intention.
+# Forma — Independent design practice
 
-A responsive studio landing page built with React, Vite and Tailwind CSS.
+Forma is a responsive design-studio website.
+
+## Stack
+
+- React + Vite
+- Tailwind CSS
+- A shadcn-style Button built with Radix Slot and class-variance-authority
+- Framer Motion
+- Lucide React
+- IBM Plex Sans and IBM Plex Mono
 
 ## Local development
 
@@ -9,23 +18,16 @@ npm install
 npm run dev
 ```
 
-Create a production build with:
+Build the static website into `docs/`:
 
 ```bash
 npm run build
-npm run preview
 ```
-
-## Stack
-
-- React + Vite
-- Tailwind CSS
-- shadcn-style Button component (Radix Slot + CVA)
-- Framer Motion
-- Lucide React
 
 ## GitHub Pages
 
-The site is deployed from the `dist` directory by GitHub Actions when changes are pushed to `main`. The Vite base path is configured for the repository URL at `/02/`.
+The editable React source lives in `src/`. GitHub Pages serves the compiled static output from `docs/`.
 
-In **Settings → Pages**, set the build and deployment source to **GitHub Actions**.
+In **Settings → Pages**, select **Deploy from a branch**, choose branch **main**, and choose folder **/docs**. GitHub's built-in Pages workflow then publishes the static files; it does not compile React or run Vite.
+
+After changing the React source, run `npm run build` and commit the updated `docs/` output as well as your source changes.
