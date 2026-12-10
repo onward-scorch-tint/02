@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useState} from "react";
+export default function ReadingProgress(){const[progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const el=document.querySelector(".article-copy");if(!el)return;const total=el.scrollHeight-window.innerHeight;const passed=Math.max(0,Math.min(total,-el.getBoundingClientRect().top));setProgress(total>0?passed/total*100:0)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[]);return <div className="reading-progress" aria-hidden="true"><span style={{width:`${progress}%`}}/></div>}
