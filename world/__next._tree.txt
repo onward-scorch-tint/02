@@ -1,5 +1,6 @@
-:HL["/02/_next/static/chunks/3kbacrbse21p5.css","style"]
+:HL["/02/_next/static/chunks/24924g_ll2xcm.css","style"]
+:HC["/",""]
 :HL["https://www.un.org/sustainabledevelopment/wp-content/uploads/2026/12/Dec-2026-Goal-6.png","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"section","t":"d","k":"world","s":["saved","story"]},"h":64,"c":"$Q2"}]]
-0:{"b":"E085kato6Bo-X5VTqT6sw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"CeeAEIwfVY1lSZht2uS2P","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
