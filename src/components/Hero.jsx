@@ -1,73 +1,67 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDownRight, MoveDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "./ui/button.jsx";
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
+  const reduced = useReducedMotion();
 
   return (
-    <section id="home" className="page-wrap pb-16 pt-16 sm:pb-20 sm:pt-24">
-      <div className="grid items-end gap-10 lg:grid-cols-[1.35fr_.65fr] lg:gap-14">
-        <div>
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="eyebrow"
-          >
-            <span className="eyebrow-mark">✳</span> Small studio. Big-picture thinking. <span className="ml-2 text-muted/60">/ 01—04</span>
-          </motion.div>
+    <section id="top" className="shell hero-section">
+      <div className="hero-overline">
+        <span>Design / Digital / Direction</span>
+        <span className="hero-date">Independent practice · Est. 2026</span>
+      </div>
+
+      <div className="hero-grid">
+        <div className="hero-copy">
           <motion.h1
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={reduced ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08 }}
-            className="hero-title mt-7"
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            Digital,<br />with <em>intention.</em>
+            Clarity,<br />
+            <span>made tangible.</span>
           </motion.h1>
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16 }}
+            className="hero-summary"
+          >
+            <p>
+              We shape ideas into identities, products and digital experiences with purpose, precision and a point of view.
+            </p>
+            <Button asChild>
+              <a href="#work">Explore selected work <ArrowUpRight size={16} /></a>
+            </Button>
+          </motion.div>
         </div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.2 }}
-          className="max-w-[330px] pb-2 lg:ml-auto"
+          initial={reduced ? false : { opacity: 0, scale: 0.985 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, delay: 0.2 }}
+          className="hero-composition"
+          role="img"
+          aria-label="Abstract architectural study in stone, sage and charcoal"
         >
-          <p className="text-sm leading-7 text-ink/65">
-            We make brands clearer, products easier and digital experiences more human. Strategy and craft, working as one.
-          </p>
-          <Button asChild className="mt-7">
-            <a href="#work">Explore the work <ArrowDownRight size={16} /></a>
-          </Button>
+          <div className="composition-top"><span>FORMA / 001</span><span>STUDY IN FORM</span></div>
+          <div className="composition-frame">
+            <div className="composition-disc" />
+            <div className="composition-arc" />
+            <div className="composition-block" />
+            <div className="composition-plane" />
+            <div className="composition-line" />
+            <div className="composition-letter">F</div>
+          </div>
+          <div className="composition-bottom"><span>Structure before surface</span><span>01 — 04</span></div>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.985 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9, delay: 0.25 }}
-        className="hero-art mt-14"
-        role="img"
-        aria-label="Abstract sculptural composition in green, clay and lime"
-      >
-        <div className="art-grid" />
-        <div className="art-sun" />
-        <div className="art-orbit" />
-        <div className="art-pillar" />
-        <div className="art-cut" />
-        <div className="art-grain" />
-        <div className="absolute bottom-5 left-5 z-10 flex items-center gap-3 text-[9px] uppercase tracking-[.16em] text-paper/85 sm:bottom-7 sm:left-8">
-          <span className="h-px w-8 bg-acid" /> Form follows feeling — 2026
-        </div>
-        <div className="art-index">F / 001</div>
-      </motion.div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-        <span className="micro-label">Independent digital studio</span>
-        <span className="micro-label hidden sm:block">Strategy · Identity · Experience</span>
-        <a href="#work" className="micro-label inline-flex items-center gap-2 transition-colors hover:text-clay">
-          Scroll to explore <MoveDown size={13} />
-        </a>
+      <div className="hero-foot">
+        <span>Thoughtful by design.</span>
+        <a href="#approach">Scroll to discover <ArrowDown size={13} /></a>
+        <span className="hero-foot-right">Independent / Worldwide</span>
       </div>
     </section>
   );

@@ -4,24 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#f4f1ea",
-        ink: "#20231f",
-        muted: "#77796f",
-        line: "#d9d5ca",
-        acid: "#d8f36a",
-        clay: "#e46b45",
-        moss: "#dce0d2",
+        canvas: "#f3f2ed",
+        paper: "#fbfaf7",
+        ink: "#171a18",
+        secondary: "#5f655f",
+        muted: "#888d86",
+        line: "#d9dcd5",
+        sage: "#c8d5c6",
+        moss: "#647868",
+        blue: "#344fdb",
       },
       fontFamily: {
-        sans: ["DM Sans", "Arial", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
-        mono: ["DM Mono", "monospace"],
+        sans: ["IBM Plex Sans", "Arial", "sans-serif"],
+        mono: ["IBM Plex Mono", "monospace"],
       },
       letterSpacing: {
-        tighter2: "-0.085em",
+        display: "-0.075em",
       },
-      boxShadow: {
-        soft: "0 24px 80px rgba(32, 35, 31, 0.10)",
+      maxWidth: {
+        shell: "1320px",
       },
     },
   },
