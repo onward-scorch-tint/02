@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "check:content": "node scripts/check-content.mjs",
-    "build": "npm run check:content && next build && node scripts/publish-static.mjs",
-    "start": "next start"
+    "build": "npm run check:content && next build && node scripts/publish-static.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.15",
@@ -15,5 +14,8 @@
     "next": "16.5.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   }
 }
