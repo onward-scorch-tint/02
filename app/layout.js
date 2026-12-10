@@ -50,12 +50,12 @@ export default function RootLayout({ children }) {
   );
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sourceSans.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#f4f2ec" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${sourceSans.variable} ${sourceSerif.variable}`}>
+      <body>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
