@@ -1,33 +1,26 @@
-# Forma — Independent design practice
+# Dayline
 
-A responsive design-studio website with an editorial visual system.
+A statically exported editorial news publication built with Next.js App Router.
 
-## Stack
-
-- React + Vite
-- Tailwind CSS
-- shadcn-style Button (Radix Slot + class-variance-authority)
-- Framer Motion
-- Lucide React
-- IBM Plex Sans and IBM Plex Mono
-
-## Local development
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create the production site:
+The development site is served under the configured `/02` base path.
+
+## Production
 
 ```bash
 npm run build
 ```
 
-The build writes the compiled site into `docs/` and also generates the root `index.html` used by GitHub Pages.
+Next.js exports every route into `out/`. The publish script copies the generated HTML and assets to the repository root for GitHub Pages branch-based hosting.
 
-## GitHub Pages
+## Publishing
 
-Pages uses **Deploy from a branch → main → /(root)**. GitHub's built-in Pages workflow serves the already-built static files; it does not run the React/Vite build.
+GitHub Actions rebuilds the static publication when application source files change. The generated HTML is committed to the root of `main`, where GitHub Pages serves it. No Node.js server is required at runtime.
 
-After changing source files, run `npm run build` and commit the generated root `index.html` and `docs/` assets together with your source changes.
+The current editorial edition contains sourced summaries and analysis. Each article links to its underlying reporting or primary source.

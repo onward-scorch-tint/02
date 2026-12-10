@@ -1,27 +1,16 @@
 {
-  "name": "forma-studio",
-  "private": true,
+  "name": "dayline-news",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/publish-root.mjs",
-    "preview": "vite preview"
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build && node scripts/publish-static.mjs",
+    "start": "next start"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.23.12",
-    "lucide-react": "^0.468.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwind-merge": "^2.6.0"
+    "next": "16.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "autoprefixer": "^10.4.20",
-    "tailwindcss": "^3.4.17",
-    "vite": "^7.0.0"
-  }
+  "devDependencies": {}
 }
