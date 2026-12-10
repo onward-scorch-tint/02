@@ -11,7 +11,7 @@ export default function HomePage() {
   const ideas = STORIES.filter((story) => story.categories.includes("climate") || story.categories.includes("technology")).slice(0, 3);
 
   return (
-    <main>
+    <main id="main-content">
       <section className="container home-hero">
         <div className="section-kicker">
           <span>THE FRONT PAGE</span>
@@ -20,7 +20,7 @@ export default function HomePage() {
 
         <div className="lead-grid">
           <article className="lead-story">
-            <a className="lead-image" href={`/story/${lead.slug}/`}>
+            <Link className="lead-image" href={`/story/${lead.slug}/`}>
               <img src={lead.image} alt={lead.imageAlt} fetchPriority="high" />
               <span className="lead-image-label">THE BIG STORY <b>↗</b></span>
               <span className="lead-image-credit">{lead.imageCredit}</span>
@@ -46,7 +46,7 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
-            <a className="rail-all" href={"/world/"}>Explore the world desk <span>↗</span></Link>
+            <Link className="rail-all" href={"/world/"}>Explore the world desk <span>↗</span></Link>
           </aside>
         </div>
       </section>

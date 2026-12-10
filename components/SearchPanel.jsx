@@ -9,7 +9,7 @@ export default function SearchPanel({ stories, onClose }) {
     const term = query.trim().toLowerCase();
     if (!term) return [];
     return stories
-      .filter((story) => \`\${story.title} \${story.deck} \${story.category}\`.toLowerCase().includes(term))
+      .filter((story) => `${story.title} ${story.deck} ${story.category}`.toLowerCase().includes(term))
       .slice(0, 5);
   }, [query, stories]);
 
@@ -34,7 +34,7 @@ export default function SearchPanel({ stories, onClose }) {
         {query.trim() && (
           <div className="search-results" aria-live="polite">
             {matches.length ? matches.map((story) => (
-              <Link href={\`/story/\${story.slug}/\`} key={story.slug} onClick={onClose}>
+              <Link href={`/story/${story.slug}/`} key={story.slug} onClick={onClose}>
                 <span>{story.category}</span>
                 <strong>{story.title}</strong>
                 <span className="search-result-arrow">↗</span>

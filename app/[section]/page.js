@@ -29,7 +29,7 @@ export default async function SectionPage({ params }) {
   if (!featured) notFound();
 
   return (
-    <main className="container section-page">
+    <main id="main-content" className="container section-page">
       <div className="section-page-top">
         <div className="section-kicker"><span>THE DAYLINE DESKS</span><span>SECTION / {data.label.toUpperCase()}</span></div>
         <span className="eyebrow">{data.intro}</span>
@@ -39,11 +39,11 @@ export default async function SectionPage({ params }) {
 
       <div className="section-feature-grid">
         <article className="section-feature">
-          <a href={`/02/story/${featured.slug}/`} className="section-feature-image">
+          <Link href={`/story/${featured.slug}/`} className="section-feature-image">
             <img src={featured.image} alt={featured.imageAlt} fetchPriority="high" />
           </Link>
           <div className="story-meta"><span>{featured.category}</span><time dateTime={featured.isoDate}>{featured.date}</time><span>{featured.readingTime}</span></div>
-          <h2><a href={`/02/story/${featured.slug}/`}>{featured.title}</Link></h2>
+          <h2><Link href={`/story/${featured.slug}/`}>{featured.title}</Link></h2>
           <p>{featured.deck}</p>
         </article>
         <aside className="section-side">

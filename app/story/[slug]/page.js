@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }) {
   const related = getRelatedStories(story, 3);
 
   return (
-    <main className="container article-page">
+    <main id="main-content" className="container article-page">
       <div className="article-breadcrumb">
         <Link href="/">HOME</Link><span>/</span><Link href={`/${story.categories[0]}/`}>{story.category.toUpperCase()}</Link><span>/</span><span>THE STORY</span>
       </div>
