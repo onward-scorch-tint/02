@@ -1,6 +1,6 @@
-:HL["/02/_next/static/chunks/3w0rmw8tm5izj.css","style"]
+:HL["/02/_next/static/chunks/3kbacrbse21p5.css","style"]
 :HL["https://asiasociety.org/sites/default/files/styles/1200w/public/2026-12/GettyImages-2270088838.jpg","image",{"fetchPriority":"high"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"china-economy-2027-outlook","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"story","h":64,"c":"$Q2"}]]
-0:{"b":"TIO2b-AKqOVDSh4udzBOT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"E085kato6Bo-X5VTqT6sw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
