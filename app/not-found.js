@@ -1,4 +1,4 @@
-import { localPath } from "../lib/site";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
@@ -6,7 +6,7 @@ export default function NotFound() {
       <span className="eyebrow">404 / NOT FOUND</span>
       <h1>This page is<br /><em>out of the edition.</em></h1>
       <p>The story may have moved, or the address may be incorrect.</p>
-      <a href={localPath("/")}>Return to the front page ↗</a>
+      <Link href="/">Return to the front page ↗</Link>
     </main>
   );
 }

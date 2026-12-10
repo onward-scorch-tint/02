@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from "react";
-import { localPath } from "../lib/site";
+import Link from "next/link";
 
 export default function SearchPanel({ stories, onClose }) {
   const [query, setQuery] = useState("");
@@ -9,14 +9,17 @@ export default function SearchPanel({ stories, onClose }) {
     const term = query.trim().toLowerCase();
     if (!term) return [];
     return stories
-      .filter((story) => `${story.title} ${story.deck} ${story.category}`.toLowerCase().includes(term))
+      .filter((story) => \`\${story.title} \${story.deck} \${story.category}\`.toLowerCase().includes(term))
       .slice(0, 5);
   }, [query, stories]);
 
   return (
-    <div className="search-panel">
+    <div className="search-panel" id="site-search-panel">
       <div className="search-panel-inner">
-        <label htmlFor="site-search">Search Dayline</label>
+        <div className="search-panel-heading">
+          <label htmlFor="site-search">Search the edition</label>
+          <span>Find a story or subject</span>
+        </div>
         <div className="search-input-wrap">
           <input
             id="site-search"
@@ -31,11 +34,11 @@ export default function SearchPanel({ stories, onClose }) {
         {query.trim() && (
           <div className="search-results" aria-live="polite">
             {matches.length ? matches.map((story) => (
-              <a href={localPath(`/story/${story.slug}/`)} key={story.slug} onClick={onClose}>
+              <Link href={\`/story/\${story.slug}/\`} key={story.slug} onClick={onClose}>
                 <span>{story.category}</span>
                 <strong>{story.title}</strong>
                 <span className="search-result-arrow">↗</span>
-              </a>
+              </Link>
             )) : <p>No stories match that search. Try another topic.</p>}
           </div>
         )}

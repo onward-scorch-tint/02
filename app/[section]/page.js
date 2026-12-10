@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { SECTIONS } from "../../lib/site";
 import { STORIES, getStoriesForSection } from "../../lib/stories";
 import StoryCard from "../../components/StoryCard";
@@ -40,9 +41,9 @@ export default async function SectionPage({ params }) {
         <article className="section-feature">
           <a href={`/02/story/${featured.slug}/`} className="section-feature-image">
             <img src={featured.image} alt={featured.imageAlt} fetchPriority="high" />
-          </a>
+          </Link>
           <div className="story-meta"><span>{featured.category}</span><time dateTime={featured.isoDate}>{featured.date}</time><span>{featured.readingTime}</span></div>
-          <h2><a href={`/02/story/${featured.slug}/`}>{featured.title}</a></h2>
+          <h2><a href={`/02/story/${featured.slug}/`}>{featured.title}</Link></h2>
           <p>{featured.deck}</p>
         </article>
         <aside className="section-side">
