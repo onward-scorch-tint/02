@@ -1,3 +1,55 @@
 'use client';
-import {useEffect,useState} from "react";
-export default function ReadingProgress(){const[progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const el=document.querySelector(".article-copy");if(!el)return;const total=el.scrollHeight-window.innerHeight;const passed=Math.max(0,Math.min(total,-el.getBoundingClientRect().top));setProgress(total>0?passed/total*100:0)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[]);return <div className="reading-progress" aria-hidden="true"><span style={{width:`${progress}%`}}/></div>}
+
+import { useEffect, useState } from "react";
+
+export default function ReadingProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+
+    function updateProgress() {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const article = document.querySelector(".article-copy");
+
+        if (!article) {
+          setProgress(0);
+          return;
+        }
+
+        const scrollableHeight =
+          article.scrollHeight - window.innerHeight;
+        const distancePassed = Math.max(
+          0,
+          Math.min(
+            scrollableHeight,
+            -article.getBoundingClientRect().top,
+          ),
+        );
+
+        setProgress(
+          scrollableHeight > 0
+            ? (distancePassed / scrollableHeight) * 100
+            : 0,
+        );
+      });
+    }
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  return (
+    <div className="reading-progress" aria-hidden="true">
+      <span style={{ width: `${progress}%` }} />
+    </div>
+  );
+}
